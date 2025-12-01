@@ -1,0 +1,141 @@
+! Title: Streaming Ads & Tracking Filter
+! Description: Blockiert Werbung und Tracking bei Disney+, Joyn, YouTube, Netflix, RTL+, Prime Video und anderen Streaming-Diensten
+! Homepage: https://github.com/DEIN-USERNAME/adguard-streaming-filter
+! License: MIT
+! Version: 1.0.0
+! Last modified: 2024-12-01
+! Expires: 7 days
+! Syntax: AdGuard
+
+!==========================================
+! Disney+ Filter
+!==========================================
+! Disney+ Tracking & Ads
+||sendgrid.net^
+/(\w+\.)*(sendgrid)(\.net)/
+
+!==========================================
+! Joyn Filter
+!==========================================
+! Joyn Ads & Tracking
+||ads.joyn.de^
+||adserver.joyn.de^
+||advertising.joyn.de^
+||tracking.joyn.de^
+||googlesyndication.com^
+||doubleclick.net^
+||imasdk.googleapis.com^
+||moatads.com^
+||conviva.com^
+||scorecardresearch.com^
+||joyn.de.edgekey.net^
+
+!==========================================
+! YouTube Filter
+!==========================================
+! YouTube Ads & Tracking
+||ads.youtube.com^
+||adserver.youtube.com^
+||advertising.youtube.com^
+||tracking.youtube.com^
+||track.youtube.com^
+||metrics.youtube.com^
+||analytics.youtube.com^
+||googletagmanager.com^
+||googletagservices.com^
+||gvt2.com^
+||yt3.ggpht.com^
+||youtubei.googleapis.com^
+||imasdk.googleapis.com^
+
+!==========================================
+! Netflix Filter
+!==========================================
+! Netflix Tracking
+||analytics.netflix.com^
+||secure.netflix.com^
+||nflxext.com^
+||nflxvideo.net^
+
+!==========================================
+! RTL+ Filter
+!==========================================
+! RTL+ Ads & Tracking
+||ads.rtl.de^
+||tracking.rtl.de^
+||adserver.rtl.de^
+
+!==========================================
+! Prime Video Filter
+!==========================================
+! Amazon Prime Video Ads & Tracking
+||ads.amazon.de^
+||ads.amazon.com^
+||adserver.amazon.de^
+||adserver.amazon.com^
+||advertising.amazon.com^
+||tracking.amazon.com^
+||track.amazon.com^
+||metrics.amazon.com^
+||analytics.amazon.com^
+||amazon-adsystem.com^
+||fls.amazon.de^
+||fls.na.amazon.com^
+||aax-eu.amazon-adsystem.com^
+||aax-us.amazon-adsystem.com^
+||smetrics.amazon.com^
+||smetrics.primevideo.com^
+||primevideo.com.edgekey.net^
+||media-amazon.com^
+
+!==========================================
+! Allgemeine Werbe-Domains
+!==========================================
+! Universal Ad & Tracking Domains
+||doubleclick.net^
+||googlesyndication.com^
+||googleadservices.com^
+||google-analytics.com^
+||moatads.com^
+||conviva.com^
+||scorecardresearch.com^
+||crashlytics.com^
+
+!==========================================
+! Social Media Tracking
+!==========================================
+! Facebook/Meta Tracking
+||fbcdn.net^
+||facebook.com^$third-party
+||connect.facebook.net^
+
+!==========================================
+! RegEx Filter (Universal)
+!==========================================
+! Blockiert alle Subdomains mit "ads", "adserver", etc.
+/^(.+\.)?ads?\..*$/
+/^(.+\.)?adserver\..*$/
+/^(.+\.)?advertising\..*$/
+/^(.+\.)?tracking\..*$/
+/^(.+\.)?track\..*$/
+/^(.+\.)?metrics\..*$/
+/^(.+\.)?analytics\..*$/
+/^(.+\.)?doubleclick\.net$/
+/^(.+\.)?googlesyndication\.com$/
+/^(.+\.)?amazon-adsystem\.com$/
+/^(.+\.)?moatads\.com$/
+
+!==========================================
+! Zusätzliche Streaming-Plattformen
+!==========================================
+! Pluto TV
+||pluto.tv^$third-party
+
+! Weitere bekannte Ad-Server
+||2mdn.net^
+||adsafeprotected.com^
+||adnxs.com^
+||advertising.com^
+||criteo.com^
+||outbrain.com^
+||taboola.com^
